@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones con Dos Números</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculadora Básica</h1>
+    <button onclick="calcular()">Calcular Producto, División y Resta</button>
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+
+            let num1 = prompt("Introduce el primer número:");
+            let num2 = prompt("Introduce el segundo número:");
+
+
+            num1 = parseFloat(num1);
+            num2 = parseFloat(num2);
+
+
+            if (isNaN(num1) || isNaN(num2)) {
+                alert("Debes introducir números válidos.");
+                return;
+            }
+
+
+            let producto = num1 * num2;
+            let resta = num1 - num2;
+            let division = num2 !== 0 ? (num1 / num2) : "No se puede dividir entre cero";
+
+
+            document.getElementById("resultado").innerHTML = `
+                <p>Producto: ${producto}</p>
+                <p>Resta: ${resta}</p>
+                <p>División: ${division}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
